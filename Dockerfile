@@ -37,7 +37,7 @@ RUN xcaddy build v2.11.7 \
 # ---- Front : Caddy sert l'application Angular ----
 # Alpine nue plutôt que l'image officielle de Caddy, qui embarquerait en plus son propre binaire (non corrigé) et curl ;
 # reprend de l'image officielle ce qui sert ici : certificats, types MIME (mailcap), dossiers et variables XDG.
-FROM alpine:3.24 AS front
+FROM alpine:3.25 AS front
 
 # Utilisateur non-root, qui écoute sur 80 et 443 grâce à la capacité cap_net_bind_service (posée à l'étape de build, conservée par COPY) ;
 # /data contient l'autorité de certification locale de Caddy (à conserver dans un volume)
@@ -79,7 +79,7 @@ EXPOSE 8080
 CMD ["java", "-jar", "/app/back/microcrm.jar"]
 
 # ---- Standalone : front et back dans un seul conteneur (non publié) ----
-FROM alpine:3.24 AS standalone
+FROM alpine:3.25 AS standalone
 
 RUN apk upgrade --no-cache \
     && apk add --no-cache caddy openjdk21-jre-headless supervisor
